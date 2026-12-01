@@ -136,6 +136,13 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 /* echo "<pre>";
 var_dump($dataKontak);
 echo "</pre>"; */
+
+// P12: Mengambil dan memvalidasi data formulir.
+$errors = [];
+if ($_SERVER['REQUEST_METHOD'] === "POST") {
+    // pemrosesan data formulir dilakukan diblok ini.
+}
+
 ?>
 <!doctype html>
 <html lang="id">
