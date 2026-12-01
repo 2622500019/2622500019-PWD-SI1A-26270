@@ -1,16 +1,10 @@
-# pertemuan-05 P5 - JavaScript Dasar, DOM, Event, dan Validasi Sisi Klien 
-Deskripsi 
-Dokumentasi pengembangan halaman web pada P5, meliputi JavaScript, DOM, event listener, interaksi 
-navigasi, dan validasi formulir sisi klien. 
-Fitur dan Pengembangan 
-[Nama fitur/tahap]: [Penjelasan singkat perubahan yang dilakukan.] 
-[Nama fitur/tahap]: [Penjelasan singkat perubahan yang dilakukan.] 
-Tambahkan entri setiap kali ada perkembangan penting pada proyek. 
-Pengujian 
-[Fitur yang diuji]: [Langkah pengujian dan hasil aktual.] 
-[Fitur yang diuji]: [Langkah pengujian dan hasil aktual.] 
-Perbarui bagian ini setelah melakukan pengujian atau debugging yang relevan. 
-Riwayat Pengembangan 
-Catat perkembangan melalui commit Git yang bermakna. 
-[Pesan commit]: [Ringkasan perubahan dan hasil pengujiannya.] 
-[Pesan commit]: [Ringkasan perubahan dan hasil pengujiannya.]
+# pertemuan-12 P12 - CRUD CREATE: Penyimpanan Data dengan MySQLi Prepared Statement
+
+## Deskripsi
+Dokumentasi pengembangan halaman web pada P12. Di P11 aplikasiku baru bisa membaca data kontak dari MySQL (READ). Nah, di P12 aku naik level: formulir Kontak sekarang bisa menyimpan data baru ke tabel tbl_kontak_nim (CREATE) pakai MySQLi Prepared Statement. Prosesnya mencakup validasi sisi peladen (PHP), normalisasi input, pengolahan checkbox, pola Post-Redirect-Get (PRG), flash message dengan session, dan old input value supaya pengguna nggak perlu ngisi ulang formulir kalau ada yang salah.
+
+## fitur dan Pengembangan 
+- Baseline dari P11: Seluruh berkas dan folder pertemuan-11/ disalin ke pertemuan-12/ supaya fitur profil, navigasi, formulir Kontak, dan tampilan data dari database tetap jalan seperti di P11. Semua pekerjaan P12 dilakukan di salinan ini.
+- Persiapan direktori dan lingkungan: Menjalankan Laragon (Start All), memastikan Apache dan MySQL aktif, lalu membuka aplikasi lewat http://localhost/2622500019-PWD-DEWANGGA%20ANUGRAHA-26270/2622500019-PWD-SI1A-26270/pertemuan-12/.
+- Pemeriksaan database dan tabel: Lewat phpMyAdmin, memastikan database db_pwd_nim dan tabel tbl_kontak_nim ada. Tabel punya 9 atribut: id (int, primary key, AUTO_INCREMENT), nama varchar(50), email varchar(255), semester tinyint, tanggal date, jenis_pesan varchar(20), minat varchar(50), prodi varchar(2), pesan varchar(300).
+- Session (session_start()): Ditulis paling atas di index.php, sebelum require_once dan sebelum keluaran HTML apa pun. Session dipakai untuk menyimpan pesan kesalahan, pesan sukses, dan nilai input lama.

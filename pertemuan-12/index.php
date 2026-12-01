@@ -1,7 +1,7 @@
 <?php
-#session_start();
-
+session_start(); #P12
 require_once("fungsi.php");
+require_once("koneksi.php"); #P11
 
 // Larik penampung pesan galat validasi; harus dibuat sebelum dipakai di HTML.
 $errorForm = [];
