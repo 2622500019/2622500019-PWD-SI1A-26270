@@ -10,3 +10,13 @@ Dokumentasi pengembangan halaman web pada P12. Di P11 aplikasiku baru bisa memba
 - Session (session_start()): Ditulis paling atas di index.php, sebelum require_once dan sebelum keluaran HTML apa pun. Session dipakai untuk menyimpan pesan kesalahan, pesan sukses, dan nilai input lama.
 - Pemeriksaan metode POST: Pemrosesan formulir hanya jalan kalau $_SERVER["REQUEST_METHOD"] === "POST". Jadi kalau halaman dibuka biasa (GET), kode pemrosesan dilewati. Array $errors disiapkan untuk menampung pesan kesalahan validasi.
 - Pengambilan dan normalisasi data: Setiap nilai teks diambil dari $_POST dengan is_string() + trim() (kalau bukan teks jadi string kosong). Jadi spasi di awal/akhir dibuang dulu sebelum divalidasi.
+- Validasi sisi peladen: Tujuh aturan validasi di PHP:
+
+Nama: 3 sampai 50 karakter
+Email: filter_var() dengan FILTER_VALIDATE_EMAIL
+Semester: bilangan bulat 1 sampai 14 (FILTER_VALIDATE_INT)
+Tanggal: format YYYY-MM-DD dicek dengan preg_match() lalu checkdate()
+Jenis pesan: hanya pertanyaan atau saran
+Program studi: hanya SI atau TI
+Pesan: wajib diisi, maksimal 300 karakter
+
