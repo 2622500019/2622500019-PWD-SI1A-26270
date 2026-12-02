@@ -230,6 +230,11 @@ if (count($minatValid) === 0) {
 // Menggabungkan pilihan minat menjadi satu teks.
 $minat = implode(", ", $minatValid);
 
+// Menyiapkan kueri INSERT.
+$sqlInsert = "INSERT INTO tbl_kontak_2622500019
+             (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
 ?>
 <!doctype html>
 <html lang="id">

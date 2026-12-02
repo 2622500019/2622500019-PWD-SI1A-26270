@@ -21,4 +21,5 @@ Program studi: hanya SI atau TI
 Pesan: wajib diisi, maksimal 300 karakter.
 
 - Pengolahan checkbox: Nilai minat[] diterima sebagai array, dicek dengan is_array(), di-loop dengan foreach, dan hanya nilai HTML atau CSS yang diterima (in_array() mode strict). Minimal satu topik harus dipilih. Pilihan valid digabung jadi satu teks pakai implode(", ", ...), misalnya HTML, CSS.
+- Kueri INSERT: Kueri memakai 8 placeholder ? untuk 8 kolom (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan). Kolom id tidak ikut karena diisi otomatis oleh AUTO_INCREMENT.
 
