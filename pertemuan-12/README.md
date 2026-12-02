@@ -1,7 +1,7 @@
 # pertemuan-12 P12 - CRUD CREATE: Penyimpanan Data dengan MySQLi Prepared Statement
 
 ## Deskripsi
-Dokumentasi pengembangan halaman web pada P12. Di P11 aplikasiku baru bisa membaca data kontak dari MySQL (READ). Nah, di P12 aku naik level: formulir Kontak sekarang bisa menyimpan data baru ke tabel tbl_kontak_nim (CREATE) pakai MySQLi Prepared Statement. Prosesnya mencakup validasi sisi peladen (PHP), normalisasi input, pengolahan checkbox, pola Post-Redirect-Get (PRG), flash message dengan session, dan old input value supaya pengguna nggak perlu ngisi ulang formulir kalau ada yang salah.
+Dokumentasi pengembangan halaman web pada P12. : formulir Kontak sekarang bisa menyimpan data baru ke tabel tbl_kontak_nim (CREATE) pakai MySQLi Prepared Statement. Prosesnya mencakup validasi sisi peladen (PHP), normalisasi input, pengolahan checkbox, pola Post-Redirect-Get (PRG), flash message dengan session, dan old input value supaya pengguna nggak perlu ngisi ulang formulir kalau ada yang salah.
 
 ## fitur dan Pengembangan 
 - Baseline dari P11: Seluruh berkas dan folder pertemuan-11/ disalin ke pertemuan-12/ supaya fitur profil, navigasi, formulir Kontak, dan tampilan data dari database tetap jalan seperti di P11. Semua pekerjaan P12 dilakukan di salinan ini.
