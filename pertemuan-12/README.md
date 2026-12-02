@@ -22,6 +22,8 @@ Pesan: wajib diisi, maksimal 300 karakter.
 
 - Pengolahan checkbox: Nilai minat[] diterima sebagai array, dicek dengan is_array(), di-loop dengan foreach, dan hanya nilai HTML atau CSS yang diterima (in_array() mode strict). Minimal satu topik harus dipilih. Pilihan valid digabung jadi satu teks pakai implode(", ", ...), misalnya HTML, CSS.
 - Kueri INSERT: Kueri memakai 8 placeholder ? untuk 8 kolom (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan). Kolom id tidak ikut karena diisi otomatis oleh AUTO_INCREMENT.
+- Flash message: Pesan sukses disimpan di $_SESSION["status_validasi"], pesan gagal di $_SESSION["form_errors"]. Setelah redirect, pesan diambil lalu langsung di-unset() supaya hanya tampil sekali.
+- Old input value: Input pengguna disimpan di $_SESSION["old_input"] saat validasi atau penyimpanan gagal, lalu dipakai untuk mengisi ulang formulir (teks, radio, checkbox, select, dan textarea).
 
 
 ## Pengujian dan pengembangan.
@@ -44,6 +46,9 @@ Hasil yang diharapkan: 1 topik → HTML; 2 topik → HTML, CSS; 0 topik → pesa
 - Penyimpanan data (INSERT)
 Langkah: isi formulir dengan data valid, kirim, lalu cek tabel tbl_kontak_nim di phpMyAdmin.
 Hasil yang diharapkan: muncul pesan "Data berhasil disimpan ke database." dan ada tepat satu record baru dengan nilai kolom sesuai input.
+- PRG dan flash message
+Langkah: kirim data valid, lihat browser kembali ke bagian Kontak, lalu tekan refresh (F5).
+Hasil yang diharapkan: pesan sukses tampil sekali, refresh tidak mengirim ulang POST dan tidak menambah data dobel.
 
 
 ## Riwayat pengembangan 
@@ -58,3 +63,5 @@ Hasil yang diharapkan: muncul pesan "Data berhasil disimpan ke database." dan ad
 [ ] mengolah dan memvalidasi pilihan checkbox P12: validasi minat[] dan implode().
 [ ] menguji validasi dan normalisasi data formulir P12: pengujian valid dan tidak valid, atribut data-validation dikembalikan.
 [ ] menentukan kueri INSERT data kontak P12: kueri dengan 8 placeholder.
+[ ] mengikat parameter kueri INSERT menggunakan MySQLi: mysqli_stmt_bind_param() dengan "ssisssss".
+[ ] menjalankan kueri INSERT menggunakan MySQLi: mysqli_stmt_execute() dengan cabang berhasil dan gagal.
