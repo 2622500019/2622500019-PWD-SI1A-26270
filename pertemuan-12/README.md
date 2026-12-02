@@ -18,5 +18,7 @@ Semester: bilangan bulat 1 sampai 14 (FILTER_VALIDATE_INT)
 Tanggal: format YYYY-MM-DD dicek dengan preg_match() lalu checkdate()
 Jenis pesan: hanya pertanyaan atau saran
 Program studi: hanya SI atau TI
-Pesan: wajib diisi, maksimal 300 karakter
+Pesan: wajib diisi, maksimal 300 karakter.
+
+- Pengolahan checkbox: Nilai minat[] diterima sebagai array, dicek dengan is_array(), di-loop dengan foreach, dan hanya nilai HTML atau CSS yang diterima (in_array() mode strict). Minimal satu topik harus dipilih. Pilihan valid digabung jadi satu teks pakai implode(", ", ...), misalnya HTML, CSS.
 
