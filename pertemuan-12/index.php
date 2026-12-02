@@ -244,6 +244,19 @@ if ($stmt) {
 
   $_SESSION["old_input"] = $oldInput;
   unset($_SESSION["status_validasi"]);
+  // mengikat nilai ke parameter kueri.
+  mysqli_stmt_bind_param(
+  $stmt,
+    "ssisssss",
+    $nama,
+    $email,
+    $semesterForm,
+    $tanggal,
+    $jenisPesan,
+    $minat,
+    $prodi,
+    $pesan
+  );
 }
 
 ?>
