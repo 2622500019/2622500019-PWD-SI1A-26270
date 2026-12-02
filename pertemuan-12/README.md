@@ -23,3 +23,38 @@ Pesan: wajib diisi, maksimal 300 karakter.
 - Pengolahan checkbox: Nilai minat[] diterima sebagai array, dicek dengan is_array(), di-loop dengan foreach, dan hanya nilai HTML atau CSS yang diterima (in_array() mode strict). Minimal satu topik harus dipilih. Pilihan valid digabung jadi satu teks pakai implode(", ", ...), misalnya HTML, CSS.
 - Kueri INSERT: Kueri memakai 8 placeholder ? untuk 8 kolom (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan). Kolom id tidak ikut karena diisi otomatis oleh AUTO_INCREMENT.
 
+
+## Pengujian dan pengembangan.
+- Baseline P11 di folder P12
+Langkah: buka pertemuan-12/ di browser, cek profil, navigasi, formulir Kontak, dan data kontak dari tabel tbl_kontak_nim.
+- Layanan dan akses aplikasi
+Langkah: Laragon → Start All, pastikan Apache dan MySQL hijau, buka alamat aplikasi P12.
+- Database dan tabel
+Langkah: phpMyAdmin → db_pwd_nim → tbl_kontak_nim → tab Structure (cek 9 atribut, primary key, AUTO_INCREMENT) dan tab Browse (cek data).
+- session_start()
+Langkah: periksa bagian awal index.php, pastikan ada sebelum require_once dan sebelum HTML.
+- Metode POST
+Langkah: buka halaman biasa (GET) lalu kirim formulir (POST).
+Hasil yang diharapkan: GET menampilkan halaman tanpa memproses form; POST diproses.
+- Validasi sisi peladen dan old input
+Persiapan: untuk menembus validasi JavaScript, ubah sementara data-validation="contact" menjadi data-validation="nonaktif" pada formulir di index.php. Setelah selesai, kembalikan ke contact.
+- Checkbox minat
+Langkah: kirim dengan 1 topik, 2 topik, lalu 0 topik.
+Hasil yang diharapkan: 1 topik → HTML; 2 topik → HTML, CSS; 0 topik → pesan kesalahan.
+- Penyimpanan data (INSERT)
+Langkah: isi formulir dengan data valid, kirim, lalu cek tabel tbl_kontak_nim di phpMyAdmin.
+Hasil yang diharapkan: muncul pesan "Data berhasil disimpan ke database." dan ada tepat satu record baru dengan nilai kolom sesuai input.
+
+
+## Riwayat pengembangan 
+
+[ ] menyalin artefak pertemuan-11 ke pertemuan-12 sebagai baseline: menyalin seluruh berkas P11 ke P12 dan memeriksa bahwa aplikasi masih berjalan.
+[ ] menyiapkan direktori dan lingkungan pengembangan pertemuan-12: memastikan Laragon, Apache, MySQL, dan alamat aplikasi P12 berfungsi.
+[ ] memeriksa kesiapan basis data dan tabel kontak P12: memeriksa db_pwd_nim dan tbl_kontak_nim di phpMyAdmin.
+[ ] mengaktifkan session pada halaman utama P12: menambahkan session_start() di awal index.php.
+[ ] menambahkan pemeriksaan metode POST pada P12: pemrosesan hanya saat request POST, menyiapkan $errors.
+[ ] mengambil dan menormalisasi data formulir P12: pengambilan $_POST dengan is_string() dan trim().
+[ ] menerapkan validasi sisi peladen pada formulir P12: validasi nama, email, semester, tanggal, jenis pesan, prodi, dan pesan.
+[ ] mengolah dan memvalidasi pilihan checkbox P12: validasi minat[] dan implode().
+[ ] menguji validasi dan normalisasi data formulir P12: pengujian valid dan tidak valid, atribut data-validation dikembalikan.
+[ ] menentukan kueri INSERT data kontak P12: kueri dengan 8 placeholder.
