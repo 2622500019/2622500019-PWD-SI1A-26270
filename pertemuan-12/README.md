@@ -49,6 +49,9 @@ Hasil yang diharapkan: muncul pesan "Data berhasil disimpan ke database." dan ad
 - PRG dan flash message
 Langkah: kirim data valid, lihat browser kembali ke bagian Kontak, lalu tekan refresh (F5).
 Hasil yang diharapkan: pesan sukses tampil sekali, refresh tidak mengirim ulang POST dan tidak menambah data dobel.
+- Penanganan kegagalan INSERT
+Cara: kegagalan mysqli_stmt_execute() tidak aku paksakan (struktur tabel dan data tidak diubah/dihapus). Aku hanya memeriksa kodenya: ada cabang else yang menyimpan "Data gagal disimpan ke database." dan old input ke session.
+Status: hasil pemeriksaan kode, bukan pengujian kegagalan yang berhasil dilakukan.
 
 
 ## Riwayat pengembangan 
@@ -65,3 +68,4 @@ Hasil yang diharapkan: pesan sukses tampil sekali, refresh tidak mengirim ulang 
 [ ] menentukan kueri INSERT data kontak P12: kueri dengan 8 placeholder.
 [ ] mengikat parameter kueri INSERT menggunakan MySQLi: mysqli_stmt_bind_param() dengan "ssisssss".
 [ ] menjalankan kueri INSERT menggunakan MySQLi: mysqli_stmt_execute() dengan cabang berhasil dan gagal.
+menjalankan kueri INSERT menggunakan MySQLi: mysqli_stmt_execute() dengan cabang berhasil dan gagal.
