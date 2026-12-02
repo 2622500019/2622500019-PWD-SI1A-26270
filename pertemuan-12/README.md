@@ -24,6 +24,8 @@ Pesan: wajib diisi, maksimal 300 karakter.
 - Kueri INSERT: Kueri memakai 8 placeholder ? untuk 8 kolom (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan). Kolom id tidak ikut karena diisi otomatis oleh AUTO_INCREMENT.
 - Flash message: Pesan sukses disimpan di $_SESSION["status_validasi"], pesan gagal di $_SESSION["form_errors"]. Setelah redirect, pesan diambil lalu langsung di-unset() supaya hanya tampil sekali.
 - Old input value: Input pengguna disimpan di $_SESSION["old_input"] saat validasi atau penyimpanan gagal, lalu dipakai untuk mengisi ulang formulir (teks, radio, checkbox, select, dan textarea).
+- Verifikasi lewat READ: Data yang baru disimpan langsung muncul di bagian "Data Kontak dari Basis Data" (fitur READ dari P11).
+- CSS tambahan: Kelas .form-feedback-success (hijau) dan .form-feedback-error (merah) untuk tampilan pesan hasil validasi.
 
 
 ## Pengujian dan pengembangan.
@@ -52,7 +54,15 @@ Hasil yang diharapkan: pesan sukses tampil sekali, refresh tidak mengirim ulang 
 - Penanganan kegagalan INSERT
 Cara: kegagalan mysqli_stmt_execute() tidak aku paksakan (struktur tabel dan data tidak diubah/dihapus). Aku hanya memeriksa kodenya: ada cabang else yang menyimpan "Data gagal disimpan ke database." dan old input ke session.
 Status: hasil pemeriksaan kode, bukan pengujian kegagalan yang berhasil dilakukan.
-
+- PRG dan flash message
+Langkah: kirim data valid, lihat browser kembali ke bagian Kontak, lalu tekan refresh (F5).
+Hasil yang diharapkan: pesan sukses tampil sekali, refresh tidak mengirim ulang POST dan tidak menambah data dobel.
+- Hal yang Aku Pelajari
+Data dari formulir tidak boleh langsung dimasukkan ke SQL. Pakai placeholder ? dan bind_param.
+Validasi di JavaScript saja tidak cukup, karena bisa dilewati. PHP harus tetap memvalidasi.
+Tanpa PRG, refresh setelah submit bisa menyimpan data dobel. Dengan redirect, masalah itu hilang.
+Flash message itu "pesan sekali tampil" yang disimpan di session lalu dihapus.
+Urutan dan jumlah tipe di bind_param ("ssisssss") harus cocok dengan placeholder dan variabelnya.
 
 ## Riwayat pengembangan 
 
@@ -69,3 +79,5 @@ Status: hasil pemeriksaan kode, bukan pengujian kegagalan yang berhasil dilakuka
 [ ] mengikat parameter kueri INSERT menggunakan MySQLi: mysqli_stmt_bind_param() dengan "ssisssss".
 [ ] menjalankan kueri INSERT menggunakan MySQLi: mysqli_stmt_execute() dengan cabang berhasil dan gagal.
 menjalankan kueri INSERT menggunakan MySQLi: mysqli_stmt_execute() dengan cabang berhasil dan gagal.
+[ ] menguji penyimpanan data dan penanganan INSERT P12: uji data valid dan verifikasi di phpMyAdmin.
+[ ] Menerapkan PRG flash message dan old input P12: redirect, flash message, old input, dan pengamanan htmlspecialchars().

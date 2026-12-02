@@ -1,9 +1,8 @@
 <?php
-session_start(); #P12
+session_start(); 
 require_once("fungsi.php");
-require_once("koneksi.php"); #P11
+require_once("koneksi.php"); 
 
-// Larik penampung pesan galat validasi; harus dibuat sebelum dipakai di HTML.
 $errorForm = [];
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -47,19 +46,39 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
   // Simpan dan redirect (PRG) hanya jika tidak ada galat.
   if (count($errorForm) === 0) {
-    $_SESSION["form_data"] = [
-      "nama"        => $nama,
-      "email"       => $email,
-      "semester"    => $semesterForm,
-      "tanggal"     => $tanggal,
-      "jenis_pesan" => $jenisPesan,
-      "minat"       => $minat,
-      "prodi"       => $prodi,
-      "pesan"       => $pesan,
-    ];
+    $minatTeks = implode(", ", $minat);
+    $semesterInt = (int) $semesterForm;
 
-    header("Location: index.php#contact");
-    exit;
+    $sqlInsert = "INSERT INTO tbl_kontak_2622500019
+                  (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    $stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+    if ($stmt) {
+      mysqli_stmt_bind_param(
+        $stmt,
+        "ssisssss",
+        $nama,
+        $email,
+        $semesterInt,
+        $tanggal,
+        $jenisPesan,
+        $minatTeks,
+        $prodi,
+        $pesan
+      );
+
+      if (mysqli_stmt_execute($stmt)) {
+        $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
+        header("Location: index.php#contact");
+        exit;
+      } else {
+        $errorForm[] = "Data gagal disimpan ke database." . mysqli_stmt_error($stmt);
+      }
+      mysqli_stmt_close($stmt);
+    } else {
+      $errorForm[] = "Kueri penyimpanan data gagal disiapkan: " . mysqli_error($koneksi);
+    }
   }
 }
 
@@ -69,7 +88,7 @@ $nim = "2622500019";
 $namaMahasiswa = "Dewangga Anugraha";
 $programStudi = "SI";
 $tahunAkademik = "2026/2027";
-$semester = 4;
+$semester = 1;
 $ipk = 4.00;
 $statusAktif = true;
 $catatanTambahan = null;
@@ -110,170 +129,19 @@ switch ($programStudi) {
 $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 ?>
 <?php 
-#dimatikan pada P11
-#session_start();
-
-require_once("fungsi.php"); #penggunaan require_once() memastikan berkas tersebut tersedia dan tidak dimuat berulang kali.
-#P11
-require_once "koneksi.php";
-
-//P11: mengambil data kontak dari basis data menggunakan operasi READ.
 $sql = "SELECT * FROM tbl_kontak_2622500019";
 $hasil = mysqli_query($koneksi, $sql);
-
 //P11: Memeriksa keberhasilan kueri SELECT.
 if (!$hasil) {
   die("Kueri SELECT gagal dijalankan: " . mysqli_error($koneksi));
 }
-
 //P11: mengambil hasil kueri sebagai larik asosiatif.
 $dataKontak = [];
 while ($baris = mysqli_fetch_assoc($hasil)) {
   $dataKontak[] = $baris;
 }
-
-//P11: pengujian sementara hasil pengambilan data.
-/* echo "<pre>";
-var_dump($dataKontak);
-echo "</pre>"; */
-
-// P12: Mengambil dan memvalidasi data formulir.
-$errors = [];
-if ($_SERVER['REQUEST_METHOD'] === "POST") {
-    // pemrosesan data formulir dilakukan diblok ini.
-}
-
-// Mengambil data teks dari formulir. 
-$nama = is_string($_POST["nama"] ?? null) 
-  ? trim($_POST["nama"]) 
-  : ""; 
- 
-$email = is_string($_POST["email"] ?? null) 
-  ? trim($_POST["email"]) 
-  : ""; 
- 
-$semesterForm = is_string($_POST["semester"] ?? null) 
-  ? trim($_POST["semester"]) 
-  : ""; 
- 
-$tanggal = is_string($_POST["tanggal"] ?? null) 
-  ? trim($_POST["tanggal"]) 
-  : ""; 
- 
-$jenisPesan = is_string($_POST["jenis_pesan"] ?? null) 
-  ? trim($_POST["jenis_pesan"]) 
-  : ""; 
- 
-$prodi = is_string($_POST["prodi"] ?? null) 
-  ? trim($_POST["prodi"]) 
-  : ""; 
- 
-$pesan = is_string($_POST["pesan"] ?? null) 
-  ? trim($_POST["pesan"]) 
-  : "";
-
-// Validasi nama. 
-if (strlen($nama) < 3 || strlen($nama) > 50) { 
-  $errors[] = "Nama harus diisi 3 sampai 50 karakter."; 
-} 
-// Validasi email. 
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) { 
-$errors[] = "Alamat email tidak valid."; 
-} 
-// Validasi semester. 
-$semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT); 
-if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) { 
-$errors[] = "Semester harus berupa angka 1 sampai 14."; 
-}
-// Validasi tanggal. 
-$tanggalValid = false; 
-if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) { 
-$bagianTanggal = explode("-", $tanggal); 
-$tanggalValid = checkdate( 
-(int) $bagianTanggal[1], 
-(int) $bagianTanggal[2], 
-(int) $bagianTanggal[0] 
-); 
-} 
-if (!$tanggalValid) { 
-$errors[] = "Tanggal kunjungan tidak valid."; 
-} 
-// Validasi jenis pesan. 
-if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) { 
-$errors[] = "Jenis pesan tidak valid."; 
-} 
-// Validasi program studi. 
-if (!in_array($prodi, ["SI", "TI"], true)) { 
-$errors[] = "Program studi tidak valid."; 
-}
-// Validasi pesan. 
-if ($pesan === "" || strlen($pesan) > 300) { 
-$errors[] = "Pesan harus diisi dan maksimal 300 karakter."; 
-}
-
-// Mengambil data Checkbox.
-$minatInput = $_POST["minat"] ?? [];
-$minatValid = [];
-
-if (is_array($minatInput)) {
-  foreach ($minatInput as $pilihan) {
-    if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
-      $minatValid[] = $pilihan;
-    }
-  }
-}
-// Validasi topik yang diminati (checkbox).
-if (count($minatValid) === 0) {
-  $errors[] = "Pilih minimal satu topik yang diminati.";
-}
-
-// Menggabungkan pilihan minat menjadi satu teks.
-$minat = implode(", ", $minatValid);
-
-// Menyiapkan kueri INSERT.
-$sqlInsert = "INSERT INTO tbl_kontak_2622500019
-             (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-$stmt = mysqli_prepare($koneksi, $sqlInsert);
-if ($stmt) {
-  // pengikatan parameter dan eksekusi statement.
-} else {
-  $_SESSION["form_errors"] = [
-    "Kueri penyimpanan data gagal disiapkan."
-  ];
-
-  $_SESSION["old_input"] = $oldInput;
-  unset($_SESSION["status_validasi"]);
-  // mengikat nilai ke parameter kueri.
-  mysqli_stmt_bind_param(
-  $stmt,
-    "ssisssss",
-    $nama,
-    $email,
-    $semesterForm,
-    $tanggal,
-    $jenisPesan,
-    $minat,
-    $prodi,
-    $pesan
-  );
-  // menjalankan keueri INSERT.
-  if (mysqli_stmt_execute($stmt)) {
-    $_SESSION["status_validasi"] = 
-    "Data berhasil disimpan ke database.";
-
-    unset($_SESSION["form_errors"]);
-    unset($_SESSION["old_input"]);
-  } else {
-    $_SESSION["form_errors"] = [
-      "Data gagal disimpan ke database."
-    ];
-
-    $_SESSION["old_input"] = $oldInput;
-    unset($_SESSION["status_validasi"]);
-  }
-}
-
+$statusValidasi = $_SESSION["status_validasi"] ?? "";
+unset($_SESSION["status_validasi"]);
 ?>
 <!doctype html>
 <html lang="id">
@@ -401,14 +269,15 @@ if ($stmt) {
       </p>
 
       <?php if (count($errorForm) > 0): ?>
-        <div class="form-errors" role="alert">
-          <p><strong>Data belum dapat disimpan:</strong></p>
-          <ul>
-            <?php foreach ($errorForm as $galat): ?>
-              <li><?= bersihkan($galat); ?></li>
-            <?php endforeach; ?>
-          </ul>
-        </div>
+       <ul class="form-feedback-error">
+        <?php foreach ($errors as $error): ?>
+          <li><?= bersihkan($error); ?></li>
+        <?php endforeach; ?>
+        </ul>
+      <?php elseif ($statusValidasi !== ""): ?>
+        <p class="form-feedback-success">
+          <?= bersihkan($statusValidasi); ?>
+        </p>
       <?php endif; ?>
 
       <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
@@ -467,24 +336,9 @@ if ($stmt) {
         <p class="form-feedback" id="formFeedback" data-form-feedback aria-live="polite"></p>
       </form>
 
-      <?php if (count($dataKontak) > 0): ?>
-        <?php
-        // Larik asosiatif untuk menghubungkan nama field dengan label.
-        // Kunci larik tidak harus berupa angka; dapat berupa teks bermakna.
-        $labelMap = [
-          "nama"        => "Nama Lengkap",
-          "email"       => "Email",
-          "semester"    => "Semester",
-          "tanggal"     => "Tanggal Kunjungan",
-          "jenis_pesan" => "Jenis Pesan",
-          "prodi"       => "Program Studi",
-        ];
-        ?>
-
-              <article id="hasilKontak" class="submission-result" aria-live="polite">
+      <article id="hasilKontak" class="submission-result" aria-live="polite">
         <h3>Data Kontak dari Basis Data</h3>
         <?php if (count($dataKontak) > 0): ?>
-          <!-- Perulangan foreach untuk menampilkan data kontak. -->
           <?php foreach ($dataKontak as $data): ?>
             <section>
               <!-- Data kontak ditampilkan di sini. -->
@@ -503,10 +357,6 @@ if ($stmt) {
           <p>Belum ada data kontak yang tersimpan.</p>
         <?php endif; ?>
       </article>
-    </section>
-  </main>
-        </article>
-      <?php endif; ?>
     </section>
   </main>
 
