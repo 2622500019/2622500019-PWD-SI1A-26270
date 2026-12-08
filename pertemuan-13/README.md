@@ -85,3 +85,26 @@ Catatan: [Tidak ada]
  
 **Catatan kendala:** 
 ["Tidak ada".] 
+
+## E.4 Pengujian Penerimaan dan Validasi Primary Key melalui GET 
+ 
+**Hasil pengujian:** 
+ 
+| Parameter ID | Kondisi yang Diuji       | Hasil Aktual             | 
+| ------------ | ------------------------ | ------------------------ | 
+| `9`          | Bilangan bulat positif   | [Lolos validasi] | 
+| `abc`        | Bukan bilangan bulat     | [Ditolak]       | 
+| `0`          | Di bawah batas minimal 1 | [Ditolak]       | 
+ 
+**Contoh URL yang diuji:** 
+ - ID valid: `http://localhost/2622500019-PWD-DEWANGGA%20ANUGRAHA-26270/2622500019-PWD-SI1A-26270/pertemuan-13/index.php?id=1#contact` 
+ - ID tidak valid: `http://localhost/2622500019-PWD-DEWANGGA%20ANUGRAHA-26270/2622500019-PWD-SI1A-26270/pertemuan-13/index.php?id=abc#contact` 
+ - ID tidak valid: `http://localhost/2622500019-PWD-DEWANGGA%20ANUGRAHA-26270/2622500019-PWD-SI1A-26270/pertemuan-13/index.php?id=0#contact` 
+ 
+**Catatan hasil pengujian:** 
+[Hasil pengujian valid apabila menggunakan bilangan bulat positif maka selain itu hasil tidak valid.] 
+ 
+**Status pengujian:** [Berhasil] 
+ 
+**Catatan kendala:** 
+["Tidak ada".] 
