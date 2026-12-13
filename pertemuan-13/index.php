@@ -398,14 +398,15 @@ $minatForm = $recordDitemukan
             <section>
               <!-- Data kontak ditampilkan di sini. -->
               <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
-              <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
-              <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
-              <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
-              <p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p>
+              <p><strong>value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>" />  </p>
+              <p><strong>value="<?= bersihkan($nilaiForm["email"] ?? "") ?>" /> </p>
+              <p><strong>value="<?= bersihkan($nilaiForm["semester"] ?? "") ?>" /> </p>
+              <p><strong>value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>" /> </p>
               <p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p>
               <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p>
               <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
-              <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
+              <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" 
+required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea> 
               <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
             </section>
           <?php endforeach; ?>
