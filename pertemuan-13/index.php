@@ -4,6 +4,7 @@ require_once("fungsi.php");
 require_once("koneksi.php"); 
 
 $errorForm = [];
+$oldInput = [];
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $nama = trim((string) ($_POST["nama"] ?? ""));
@@ -182,6 +183,12 @@ if (isset($_GET["id"])) {
         } 
     }
 }
+// P13 : Menentukan mode formulir dan status record.
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = $dataEdit !== null;
+
+// Menetukan sumber awal nilai formulir.
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 ?>
 <!doctype html>
 <html lang="id">
