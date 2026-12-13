@@ -355,6 +355,9 @@ if ($recordDitemukan) {
        <?= !$modeEdit ? 'data-validation="contact"' : '' ?> 
         action="index.php" method="post" novalidate 
       <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>> 
+      <label for="nama">Nama Lengkap</label><br />
+        <input class="input-form" type="text" id="nama" name="nama" placeholder="Nama Lengkap" required
+          value="<?= bersihkan($nilaiForm["nama"] ?? ""); ?>" />
 
         <div class="form-group">
           <label for="email">Email</label><br />
