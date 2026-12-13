@@ -189,6 +189,11 @@ $recordDitemukan = $dataEdit !== null;
 
 // Menetukan sumber awal nilai formulir.
 $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+
+// Mengubah data minat dari database menjadi larik. 
+$minatForm = $recordDitemukan 
+    ? array_map("trim", explode(",", $dataEdit["minat"])) 
+    : ($oldInput["minat"] ?? []); 
 ?>
 <!doctype html>
 <html lang="id">

@@ -178,3 +178,32 @@ menggunakan $oldInput .]
 **Catatan kendala:** 
 ["Tidak ada".] 
 
+## G. 2 Pengolahan Data Minat untuk Checkbox 
+ 
+**Kode pengolahan:** 
+ 
+```php 
+$minatForm = $recordDitemukan 
+    ? array_map("trim", explode(",", $dataEdit["minat"])) 
+    : ($oldInput["minat"] ?? []); 
+``` 
+ 
+**Hasil pemeriksaan kode:** 
+ - Sumber data mode edit: `$dataEdit["minat"]` 
+ - Pemisah data: koma (`,`) 
+ - Fungsi pemisah teks: `explode()` 
+ - Fungsi penghapus spasi: `array_map("trim", ...)` 
+ - Sumber data mode tambah: `$oldInput["minat"]` 
+ 
+**Contoh perubahan data:** 
+ 
+Data teks: `HTML, CSS` 
+Hasil larik: `["HTML", "CSS"]` 
+ 
+**Catatan hasil pemeriksaan:** 
+[Tidak ada perubahan yang spesifik hanya merubah kolom pada teks.] 
+ 
+**Status pemeriksaan:** [Sesuai] 
+ 
+**Catatan kendala:** 
+["Tidak ada".] 
