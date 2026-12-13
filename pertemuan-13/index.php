@@ -1,7 +1,7 @@
 <?php
-session_start(); 
+session_start();
 require_once("fungsi.php");
-require_once("koneksi.php"); 
+require_once("koneksi.php");
 
 $errorForm = [];
 $oldInput = [];
@@ -21,6 +21,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $minat = [];
   }
   $minat = array_values(array_intersect($minat, ["HTML", "CSS"]));
+
+  // P13: Simpan input lama agar formulir tidak kosong saat validasi gagal.
+  $oldInput = [
+    "nama"        => $nama,
+    "email"       => $email,
+    "semester"    => $semesterForm,
+    "tanggal"     => $tanggal,
+    "jenis_pesan" => $jenisPesan,
+    "minat"       => $minat, // larik
+    "prodi"       => $prodi,
+    "pesan"       => $pesan,
+  ];
 
   // Validasi sisi peladen
   if (mb_strlen($nama) < 3 || mb_strlen($nama) > 50) {
@@ -128,15 +140,15 @@ switch ($programStudi) {
 
 // P9: Larik terindeks untuk menyimpan teknologi web yang dipelajari.
 $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
-?>
-<?php 
+
+// P11: Mengambil semua data kontak.
 $sql = "SELECT * FROM tbl_kontak_2622500019";
 $hasil = mysqli_query($koneksi, $sql);
-//P11: Memeriksa keberhasilan kueri SELECT.
+// P11: Memeriksa keberhasilan kueri SELECT.
 if (!$hasil) {
   die("Kueri SELECT gagal dijalankan: " . mysqli_error($koneksi));
 }
-//P11: mengambil hasil kueri sebagai larik asosiatif.
+// P11: Mengambil hasil kueri sebagai larik asosiatif.
 $dataKontak = [];
 while ($baris = mysqli_fetch_assoc($hasil)) {
   $dataKontak[] = $baris;
@@ -144,56 +156,63 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 unset($_SESSION["status_validasi"]);
 
-// P13 : Menerima dan memvalidasi ID record melalui GET.
+// P13: Menerima dan memvalidasi ID record melalui GET.
 $dataEdit = null;
 $pesanEdit = "";
 
 if (isset($_GET["id"])) {
-    $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : "";
-    $idValid = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
+  $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : "";
+  $idValid = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
 
-    if ($idValid === false) {
-        $pesanEdit = "ID Data tidak valid.";
+  if ($idValid === false) {
+    $pesanEdit = "ID Data tidak valid.";
+  } else {
+    // Mengambil satu record berdasarkan ID.
+    $sqlEdit = "SELECT * FROM tbl_kontak_2622500019 WHERE id = ?";
+    $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
+
+    if (!$stmtEdit) {
+      $pesanEdit = "Kueri pengambilan data gagal disiapkan.";
     } else {
-        // Mengambil satu record berdasarkan ID.
-        $sqlEdit = "SELECT * FROM tbl_kontak_2622500019 WHERE id = ?";
-        $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
-        if (!$stmtEdit) { 
-            $pesanEdit = "Kueri pengambilan data gagal disiapkan."; 
-        } else { 
-            mysqli_stmt_bind_param($stmtEdit, "i", $idValid);
-            if (!mysqli_stmt_execute($stmtEdit)) { 
-             $pesanEdit = "Kueri pengambilan data gagal dijalankan."; 
-            } else { 
-         $hasilEdit = mysqli_stmt_get_result($stmtEdit); 
-        } 
-        if ($hasilEdit === false) { 
-            $pesanEdit = "Hasil pengambilan data gagal dibaca."; 
-        } else { 
-            // Mengambil dan memeriksa record. 
-            $dataEdit = mysqli_fetch_assoc($hasilEdit); 
-        if ($dataEdit === null) { 
-        $pesanEdit = "Data dengan ID tersebut tidak ditemukan."; 
-        } else { 
-        $pesanEdit = "Data berhasil ditemukan."; 
-        } 
-        mysqli_free_result($hasilEdit);
-        mysqli_stmt_close($stmtEdit); 
-        }   
-        } 
+      mysqli_stmt_bind_param($stmtEdit, "i", $idValid);
+
+      if (!mysqli_stmt_execute($stmtEdit)) {
+        $pesanEdit = "Kueri pengambilan data gagal dijalankan.";
+      } else {
+        $hasilEdit = mysqli_stmt_get_result($stmtEdit);
+
+        if ($hasilEdit === false) {
+          $pesanEdit = "Hasil pengambilan data gagal dibaca.";
+        } else {
+          // Mengambil dan memeriksa record.
+          $dataEdit = mysqli_fetch_assoc($hasilEdit);
+
+          if ($dataEdit === null) {
+            $pesanEdit = "Data dengan ID tersebut tidak ditemukan.";
+          } else {
+            $pesanEdit = "Data berhasil ditemukan.";
+          }
+          mysqli_free_result($hasilEdit);
+        }
+      }
+      mysqli_stmt_close($stmtEdit);
     }
+  }
 }
-// P13 : Menentukan mode formulir dan status record.
+
+// P13: Menentukan mode formulir dan status record.
 $modeEdit = isset($_GET["id"]);
 $recordDitemukan = $dataEdit !== null;
 
-// Menetukan sumber awal nilai formulir.
+// Menentukan sumber awal nilai formulir.
 $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 
-// Mengubah data minat dari database menjadi larik. 
-$minatForm = $recordDitemukan 
-    ? array_map("trim", explode(",", $dataEdit["minat"])) 
-    : ($oldInput["minat"] ?? []); 
+// Mengubah data minat dari database menjadi larik.
+if ($recordDitemukan) {
+  $minatForm = array_map("trim", explode(",", (string) ($dataEdit["minat"] ?? "")));
+} else {
+  $minatForm = $oldInput["minat"] ?? [];
+}
 ?>
 <!doctype html>
 <html lang="id">
@@ -321,10 +340,10 @@ $minatForm = $recordDitemukan
       </p>
 
       <?php if (count($errorForm) > 0): ?>
-       <ul class="form-feedback-error">
-        <?php foreach ($errors as $error): ?>
-          <li><?= bersihkan($error); ?></li>
-        <?php endforeach; ?>
+        <ul class="form-feedback-error">
+          <?php foreach ($errorForm as $error): ?>
+            <li><?= bersihkan($error); ?></li>
+          <?php endforeach; ?>
         </ul>
       <?php elseif ($statusValidasi !== ""): ?>
         <p class="form-feedback-success">
@@ -335,37 +354,45 @@ $minatForm = $recordDitemukan
       <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
         <div class="form-group">
           <label for="nama">Nama Lengkap</label><br />
-          <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required />
+          <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required
+            value="<?= bersihkan($nilaiForm["nama"] ?? ""); ?>" />
         </div>
 
         <div class="form-group">
           <label for="email">Email</label><br />
-          <input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" required />
+          <input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" required
+            value="<?= bersihkan($nilaiForm["email"] ?? ""); ?>" />
         </div>
 
         <div class="form-group">
           <label for="semester">Semester</label><br />
-          <input class="input-form" type="number" id="semester" name="semester" min="1" max="14" required />
+          <input class="input-form" type="number" id="semester" name="semester" min="1" max="14" required
+            value="<?= bersihkan($nilaiForm["semester"] ?? ""); ?>" />
         </div>
 
         <div class="form-group">
           <label for="tanggal">Tanggal Kunjungan</label><br />
-          <input class="input-form" type="date" id="tanggal" name="tanggal" required />
+          <input class="input-form" type="date" id="tanggal" name="tanggal" required
+            value="<?= bersihkan($nilaiForm["tanggal"] ?? ""); ?>" />
         </div>
 
         <div class="form-group">
           <p>Jenis Pesan</p>
-          <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required />
+          <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required
+            <?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : ""; ?> />
           <label for="pertanyaan">Pertanyaan</label>
-          <input type="radio" id="saran" name="jenis_pesan" value="saran" />
+          <input type="radio" id="saran" name="jenis_pesan" value="saran"
+            <?= ($nilaiForm["jenis_pesan"] ?? "") === "saran" ? "checked" : ""; ?> />
           <label for="saran">Saran</label>
         </div>
 
         <div class="form-group">
           <p>Topik yang Diminati</p>
-          <input type="checkbox" id="minat-html" name="minat[]" value="HTML" />
+          <input type="checkbox" id="minat-html" name="minat[]" value="HTML"
+            <?= in_array("HTML", $minatForm, true) ? "checked" : ""; ?> />
           <label for="minat-html">HTML</label>
-          <input type="checkbox" id="minat-css" name="minat[]" value="CSS" />
+          <input type="checkbox" id="minat-css" name="minat[]" value="CSS"
+            <?= in_array("CSS", $minatForm, true) ? "checked" : ""; ?> />
           <label for="minat-css">CSS</label>
         </div>
 
@@ -373,23 +400,24 @@ $minatForm = $recordDitemukan
           <label for="prodi">Program Studi</label><br />
           <select class="input-form" id="prodi" name="prodi" required>
             <option value="">-- Pilih Program Studi --</option>
-            <option value="SI">Sistem Informasi</option>
-            <option value="TI">Teknik Informatika</option>
+            <option value="SI" <?= ($nilaiForm["prodi"] ?? "") === "SI" ? "selected" : ""; ?>>Sistem Informasi</option>
+            <option value="TI" <?= ($nilaiForm["prodi"] ?? "") === "TI" ? "selected" : ""; ?>>Teknik Informatika</option>
           </select>
         </div>
 
         <div class="form-group">
           <label for="pesan">Pesan</label><br />
-          <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required></textarea>
+          <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= bersihkan($nilaiForm["pesan"] ?? ""); ?></textarea>
         </div>
 
         <button type="submit">Kirim</button>
         <button type="reset">Batal</button>
         <p class="form-feedback" id="formFeedback" data-form-feedback aria-live="polite"></p>
       </form>
-      <?php if (isset($_GET["id"])): ?> 
-        <p><?= bersihkan($pesanEdit); ?></p> 
-      <?php endif; ?> 
+
+      <?php if ($modeEdit): ?>
+        <p><?= bersihkan($pesanEdit); ?></p>
+      <?php endif; ?>
 
       <article id="hasilKontak" class="submission-result" aria-live="polite">
         <h3>Data Kontak dari Basis Data</h3>
@@ -398,15 +426,14 @@ $minatForm = $recordDitemukan
             <section>
               <!-- Data kontak ditampilkan di sini. -->
               <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
-              <p><strong>value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>" />  </p>
-              <p><strong>value="<?= bersihkan($nilaiForm["email"] ?? "") ?>" /> </p>
-              <p><strong>value="<?= bersihkan($nilaiForm["semester"] ?? "") ?>" /> </p>
-              <p><strong>value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>" /> </p>
+              <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
+              <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
+              <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
+              <p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p>
               <p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p>
               <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p>
               <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
-              <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" 
-required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea> 
+              <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
               <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
             </section>
           <?php endforeach; ?>
