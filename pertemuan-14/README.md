@@ -151,3 +151,18 @@ Pembahasan bagian C berfokus pada pemahaman konsep dan alur pengembangan P14.
 [Sesuai dengan contohnya.] 
  
 **Status pemeriksaan:** [Selesai] 
+
+## D.2 Mengaktifkan Pengiriman Formulir Edit 
+ - Berkas: `index.php` 
+ - Lokasi perubahan: Elemen pembuka `#contactForm` 
+ - Metode pengiriman: `POST` 
+ - Atribut `onsubmit="return false;"`: [Sudah dihapus] 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+[berkas telah dirubah] 
+ 
+**Status:** [Selesai] 
+ 
+**Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambahkan 
+pada tahap berikutnya. 

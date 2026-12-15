@@ -360,11 +360,9 @@ if ($recordDitemukan) {
         </p>
       <?php endif; ?>
 
-      <form id="contactForm"
-        class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
+      <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
         <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
-        action="index.php#contact" method="post" novalidate
-        <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
+        action="index.php#contact" method="post" novalidate>
 
         <div class="form-group">
           <label for="nama">Nama Lengkap</label><br />
