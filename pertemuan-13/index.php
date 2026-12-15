@@ -46,9 +46,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   }
   if ($tanggal === "") {
     $errorForm[] = "Tanggal kunjungan wajib diisi.";
+  } else {
+    $tanggalObj = DateTime::createFromFormat("Y-m-d", $tanggal);
+    if (!$tanggalObj || $tanggalObj->format("Y-m-d") !== $tanggal) {
+      $errorForm[] = "Format tanggal kunjungan tidak valid.";
+    }
   }
   if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
     $errorForm[] = "Jenis pesan wajib dipilih.";
+  }
+  if (count($minat) === 0) {
+    $errorForm[] = "Pilih minimal satu topik yang diminati.";
   }
   if (!in_array($prodi, ["SI", "TI"], true)) {
     $errorForm[] = "Program studi wajib dipilih.";
@@ -83,10 +91,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
       if (mysqli_stmt_execute($stmt)) {
         $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
+        mysqli_stmt_close($stmt);
         header("Location: index.php#contact");
         exit;
       } else {
-        $errorForm[] = "Data gagal disimpan ke database." . mysqli_stmt_error($stmt);
+        $errorForm[] = "Data gagal disimpan ke database. " . mysqli_stmt_error($stmt);
       }
       mysqli_stmt_close($stmt);
     } else {
@@ -351,13 +360,17 @@ if ($recordDitemukan) {
         </p>
       <?php endif; ?>
 
-     <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>" 
-       <?= !$modeEdit ? 'data-validation="contact"' : '' ?> 
-        action="index.php" method="post" novalidate 
-      <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>> 
-      <label for="nama">Nama Lengkap</label><br />
-        <input class="input-form" type="text" id="nama" name="nama" placeholder="Nama Lengkap" required
-          value="<?= bersihkan($nilaiForm["nama"] ?? ""); ?>" />
+      <form id="contactForm"
+        class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
+        <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
+        action="index.php#contact" method="post" novalidate
+        <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
+
+        <div class="form-group">
+          <label for="nama">Nama Lengkap</label><br />
+          <input class="input-form" type="text" id="nama" name="nama" placeholder="Nama Lengkap" required
+            value="<?= bersihkan($nilaiForm["nama"] ?? ""); ?>" />
+        </div>
 
         <div class="form-group">
           <label for="email">Email</label><br />
@@ -411,19 +424,20 @@ if ($recordDitemukan) {
           <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= bersihkan($nilaiForm["pesan"] ?? ""); ?></textarea>
         </div>
 
-       <?php if ($modeEdit): ?> 
-        <p> 
-        Formulir edit sedang dalam tahap penyajian data. 
-        Penyimpanan perubahan akan diterapkan pada P14. 
-        </p> 
-    <?php else: ?> 
-      <button type="submit">Kirim</button> 
-      <button type="reset">Batal</button> 
-    <?php endif; ?> 
+        <!-- Tempat pesan validasi dari script.js -->
+        <p id="formFeedback" aria-live="polite"></p>
 
-      <?php if ($modeEdit): ?>
-        <p><?= bersihkan($pesanEdit); ?></p>
-      <?php endif; ?>
+        <?php if ($modeEdit): ?>
+          <p>
+            Formulir edit sedang dalam tahap penyajian data.
+            Penyimpanan perubahan akan diterapkan pada P14.
+          </p>
+          <p><?= bersihkan($pesanEdit); ?></p>
+        <?php else: ?>
+          <button type="submit">Kirim</button>
+          <button type="reset">Batal</button>
+        <?php endif; ?>
+      </form>
 
       <article id="hasilKontak" class="submission-result" aria-live="polite">
         <h3>Data Kontak dari Basis Data</h3>
