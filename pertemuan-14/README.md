@@ -238,3 +238,19 @@ pada tahap berikutnya.
  
 **Catatan kendala:** 
 ["Tidak ada".] 
+
+## E.3 Validasi Primary Key 
+ 
+ - Berkas: `index.php` 
+ - Variabel masukan: `$idInput` 
+ - Variabel hasil validasi: `$idUpdate` 
+ - Sumber nilai: `$_POST["id"]` 
+ - Fungsi validasi: `FILTER_VALIDATE_INT` 
+ - Batas minimum: `1` 
+ - Penanganan primary key tidak valid: Session, redirect, dan `exit`. 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+[Sudah sesuai.] 
+ 
+**Status:** [Selesai] 

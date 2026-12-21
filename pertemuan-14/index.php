@@ -19,6 +19,19 @@ if (!in_array($aksiForm, ["tambah", "update"], true)) {
   exit;
 }
 
+// P14 : Memvalidasi primary key sebelum proses UPDATE.
+if ($aksiForm === "update") {
+  $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
+  $idValid = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
+
+  if ($idUpdate === false) {
+    $_SESSION["from_errors"] = ["ID Data tidak valid. Tidak ada perubahan yang dilakukan."];
+    $_SESSION["old_input"] = [];
+    $_SESSION["blokir_form"] = true;
+    header("Location: index.php#contact");
+    exit;
+  }
+}
   $nama = trim((string) ($_POST["nama"] ?? ""));
   $email = trim((string) ($_POST["email"] ?? ""));
   $semesterForm = trim((string) ($_POST["semester"] ?? ""));
