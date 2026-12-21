@@ -87,7 +87,25 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
 $_SESSION["form_errors"] = $errors; 
 $_SESSION["old_input"] = $oldInput; 
 unset($_SESSION["status_validasi"]); 
+} elseif ($aksiForm === "update") {
+  // Memastikan primary key valid benar-benar menunjuk record yang ada. 
+$sqlCek = "SELECT id FROM tbl_kontak_nim WHERE id = ?"; 
+$stmtCek = mysqli_prepare($koneksi, $sqlCek); 
+$recordAda = false; 
+ 
+if ($stmtCek) { 
+  mysqli_stmt_bind_param($stmtCek, "i", $idUpdate); 
+ 
+  if (mysqli_stmt_execute($stmtCek)) { 
+    $hasilCek = mysqli_stmt_get_result($stmtCek); 
+    $recordAda = $hasilCek && mysqli_num_rows($hasilCek) === 1; 
+ 
+    if ($hasilCek) mysqli_free_result($hasilCek); 
+  } 
+ 
+  mysqli_stmt_close($stmtCek); 
 } 
+
 
   // Simpan dan redirect (PRG) hanya jika tidak ada galat.
   if (count($errorForm) === 0) {
