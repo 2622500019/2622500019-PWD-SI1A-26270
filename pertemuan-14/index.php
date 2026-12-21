@@ -5,8 +5,20 @@ require_once("koneksi.php");
 
 $errorForm = [];
 $oldInput = [];
-
+$errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+// P14 
+$aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
+$idUpdate = null;
+
+// P14 : Memastikan aksi formulir sesuai dengan operasi yang diizinkan.
+if (!in_array($aksiForm, ["tambah", "update"], true)) {
+  $_SESSION["from_errors"] = [ "Aksi formulir tidak valid. Tidak ada perubahan yang dilakukan."];
+  $_SESSION["blokir_form"] = true;
+  header("Location: index.php#contact");
+  exit;
+}
+
   $nama = trim((string) ($_POST["nama"] ?? ""));
   $email = trim((string) ($_POST["email"] ?? ""));
   $semesterForm = trim((string) ($_POST["semester"] ?? ""));
