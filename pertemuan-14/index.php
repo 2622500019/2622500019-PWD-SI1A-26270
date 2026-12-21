@@ -32,20 +32,26 @@ if ($aksiForm === "update") {
     exit;
   }
 }
-  $nama = trim((string) ($_POST["nama"] ?? ""));
-  $email = trim((string) ($_POST["email"] ?? ""));
-  $semesterForm = trim((string) ($_POST["semester"] ?? ""));
-  $tanggal = trim((string) ($_POST["tanggal"] ?? ""));
-  $jenisPesan = trim((string) ($_POST["jenis_pesan"] ?? ""));
-  $minat = $_POST["minat"] ?? [];
-  $prodi = trim((string) ($_POST["prodi"] ?? ""));
-  $pesan = trim((string) ($_POST["pesan"] ?? ""));
+// Mengambil data teks dari formulir tambah maupun edit.
+$nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : ""; 
+$email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : ""; 
+$semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : ""; 
+$tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : ""; 
+$jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : ""; 
+$prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : ""; 
+$pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : ""; 
 
-  // Hanya terima nilai checkbox yang dikenal.
-  if (!is_array($minat)) {
-    $minat = [];
-  }
-  $minat = array_values(array_intersect($minat, ["HTML", "CSS"]));
+  // Mengambil data checkbox. 
+$minatInput = $_POST["minat"] ?? []; 
+$minatValid = []; 
+if (is_array($minatInput)) { 
+  foreach ($minatInput as $pilihan) { 
+    if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) { 
+      $minatValid[] = $pilihan; 
+    } 
+  } 
+} 
+$minatValid = array_values(array_unique($minatValid)); 
 
   // P13: Simpan input lama agar formulir tidak kosong saat validasi gagal.
   $oldInput = [
@@ -54,7 +60,7 @@ if ($aksiForm === "update") {
     "semester"    => $semesterForm,
     "tanggal"     => $tanggal,
     "jenis_pesan" => $jenisPesan,
-    "minat"       => $minat, // larik
+    "minat"       => $minatValid, // larik
     "prodi"       => $prodi,
     "pesan"       => $pesan,
   ];
@@ -80,7 +86,7 @@ if ($aksiForm === "update") {
   if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
     $errorForm[] = "Jenis pesan wajib dipilih.";
   }
-  if (count($minat) === 0) {
+  if (count($minatValid) === 0) {
     $errorForm[] = "Pilih minimal satu topik yang diminati.";
   }
   if (!in_array($prodi, ["SI", "TI"], true)) {
@@ -92,7 +98,7 @@ if ($aksiForm === "update") {
 
   // Simpan dan redirect (PRG) hanya jika tidak ada galat.
   if (count($errorForm) === 0) {
-    $minatTeks = implode(", ", $minat);
+    $minatTeks = implode(", ", $minatValid);
     $semesterInt = (int) $semesterForm;
 
     $sqlInsert = "INSERT INTO tbl_kontak_2622500019
