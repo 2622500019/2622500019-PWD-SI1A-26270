@@ -209,3 +209,15 @@ pada tahap berikutnya.
  
 **Catatan kendala:** 
 ["Tidak ada".] 
+
+## E.1 Pemeriksaan Metode Permintaan 
+ - Berkas: `index.php` 
+ - Pemeriksaan: `$_SERVER["REQUEST_METHOD"] === "POST"` 
+ - Kondisi pemeriksaan: [Tetap tersedia]
+ - Posisi pemeriksaan: Sebelum pemrosesan data formulir. 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+[sesuai] 
+ 
+**Status:** [Selesai] 
