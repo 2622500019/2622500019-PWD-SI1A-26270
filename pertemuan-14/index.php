@@ -432,13 +432,10 @@ if ($recordDitemukan) {
         <!-- Tempat pesan validasi dari script.js -->
         <p id="formFeedback" aria-live="polite"></p>
 
-        <?php if ($modeEdit): ?>
-          <p>
-            Formulir edit sedang dalam tahap penyajian data.
-            Penyimpanan perubahan akan diterapkan pada P14.
-          </p>
-          <p><?= bersihkan($pesanEdit); ?></p>
-        <?php else: ?>
+        <?php if ($modeEdit && $recordDitemukan): ?>
+          <button type="submit">Simpan Perubahan</button>
+          <a href="index.php#contact">Batal</a>
+        <?php elseif (!$modeEdit): ?>
           <button type="submit">Kirim</button>
           <button type="reset">Batal</button>
         <?php endif; ?>
