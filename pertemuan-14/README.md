@@ -389,3 +389,23 @@ pesan, minat, program studi, dan pesan.
  
 **Catatan kendala:** 
 ["Tidak ada".] 
+
+# F.5 Penanganan Kesalahan Validasi 
+
+- Pemeriksaan kesalahan: `count($errors) > 0` 
+- Session pesan kesalahan: `$_SESSION["form_errors"]` 
+- Session nilai masukan: `$_SESSION["old_input"]` 
+- Penghapusan pesan keberhasilan sebelumnya: `unset($_SESSION["status_validasi"])` 
+- Proses penyimpanan hanya dilanjutkan jika tidak terdapat kesalahan. 
+
+**Hasil pemeriksaan aktual:** 
+[if (count($errors) > 0) { 
+// Menyimpan pesan kesalahan dan input lama ke session. 
+$_SESSION["form_errors"] = $errors; 
+$_SESSION["old_input"] = $oldInput; 
+unset($_SESSION["status_validasi"]); 
+} ] 
+
+**Status:** [Selesai] 
+**Catatan kendala:** 
+["Tidak ada".] 
