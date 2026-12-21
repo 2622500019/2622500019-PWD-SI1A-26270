@@ -53,6 +53,23 @@ if (is_array($minatInput)) {
 } 
 $minatValid = array_values(array_unique($minatValid)); 
 
+// Validasi sisi peladen (diperbarui di P14). 
+if (strlen($nama) < 3 || strlen($nama) > 50) $errors[] = "Nama harus diisi 3 sampai 50 karakter."; 
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Alamat email tidak valid."; 
+$semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT); 
+if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) $errors[] = "Semester harus 
+berupa angka 1 sampai 14."; 
+$tanggalValid = false; 
+if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) { 
+  $bagianTanggal = explode("-", $tanggal); 
+  $tanggalValid = checkdate((int) $bagianTanggal[1], (int) $bagianTanggal[2], (int) $bagianTanggal[0]); 
+} 
+if (!$tanggalValid) $errors[] = "Tanggal kunjungan tidak valid."; 
+if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) $errors[] = "Jenis pesan tidak valid."; 
+if (count($minatValid) === 0) $errors[] = "Pilih minimal satu topik yang diminati."; 
+if (!in_array($prodi, ["SI", "TI"], true)) $errors[] = "Program studi tidak valid."; 
+if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
+
   // P13: Simpan input lama agar formulir tidak kosong saat validasi gagal.
   $oldInput = [
     "nama"        => $nama,
@@ -64,37 +81,6 @@ $minatValid = array_values(array_unique($minatValid));
     "prodi"       => $prodi,
     "pesan"       => $pesan,
   ];
-
-  // Validasi sisi peladen
-  if (mb_strlen($nama) < 3 || mb_strlen($nama) > 50) {
-    $errorForm[] = "Nama lengkap harus 3–50 karakter.";
-  }
-  if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $errorForm[] = "Format email tidak valid.";
-  }
-  if (!ctype_digit($semesterForm) || (int) $semesterForm < 1 || (int) $semesterForm > 14) {
-    $errorForm[] = "Semester harus berupa angka 1–14.";
-  }
-  if ($tanggal === "") {
-    $errorForm[] = "Tanggal kunjungan wajib diisi.";
-  } else {
-    $tanggalObj = DateTime::createFromFormat("Y-m-d", $tanggal);
-    if (!$tanggalObj || $tanggalObj->format("Y-m-d") !== $tanggal) {
-      $errorForm[] = "Format tanggal kunjungan tidak valid.";
-    }
-  }
-  if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
-    $errorForm[] = "Jenis pesan wajib dipilih.";
-  }
-  if (count($minatValid) === 0) {
-    $errorForm[] = "Pilih minimal satu topik yang diminati.";
-  }
-  if (!in_array($prodi, ["SI", "TI"], true)) {
-    $errorForm[] = "Program studi wajib dipilih.";
-  }
-  if ($pesan === "" || mb_strlen($pesan) > 300) {
-    $errorForm[] = "Pesan wajib diisi (maksimal 300 karakter).";
-  }
 
   // Simpan dan redirect (PRG) hanya jika tidak ada galat.
   if (count($errorForm) === 0) {
