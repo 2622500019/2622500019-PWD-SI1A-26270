@@ -306,8 +306,7 @@ $dataKontak = [];
 while ($baris = mysqli_fetch_assoc($hasil)) {
   $dataKontak[] = $baris;
 }
-$statusValidasi = $_SESSION["status_validasi"] ?? "";
-unset($_SESSION["status_validasi"]);
+
 
 // P13: Menerima dan memvalidasi ID record melalui GET.
 $dataEdit = null;
