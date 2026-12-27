@@ -98,3 +98,43 @@ CRUD.
 **Status pemeriksaan:** [Berhasil] 
  
 **Catatan kendala:** ["Tidak ada".] 
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak 
+ - Nama basis data: `db_pwd_2622500019` 
+ - Nama tabel: `tbl_kontak_2622500019` 
+ - Atribut primary key: `id` 
+ - Tipe data `id`: `INT` 
+  `AUTO_INCREMENT`: [ya] 
+  - Jumlah record saat pemeriksaan: [7] 
+  - Record yang tersedia untuk pengujian: [1] 
+ 
+**Hasil pemeriksaan:** 
+ - Basis data tersedia: [Ya] 
+ - Tabel kontak tersedia: [Ya] 
+ - Struktur atribut sesuai: [Ya] 
+ - Primary key dan `AUTO_INCREMENT` sesuai: [Ya] 
+ - Record kontak tersedia: [Ya] 
+ 
+**Catatan hasil pemeriksaan:** 
+ 
+[ID: 1
+
+Nama: Dewangga Anugraha
+
+Email: dewanggaanugraha@gmail.com
+
+Semester: 1
+
+Tanggal Kunjungan: 2026-11-17
+
+Jenis Pesan: saran
+
+Topik yang Diminati: HTML, CSS
+
+Program Studi: SI
+
+Pesan: Aku semangat Belajar.] 
+ 
+**Status pemeriksaan:** [Berhasil] 
+ 
+**Catatan kendala:** ["Tidak ada".] 
