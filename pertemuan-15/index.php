@@ -626,12 +626,11 @@ $minatForm = ($recordDitemukan && !$hasOldInput)
       </form>
       <?php endif; ?>
 
-      <article id="hasilKontak" class="submission-result" aria-live="polite">
+                <article id="hasilKontak" class="submission-result" aria-live="polite">
         <h3>Data Kontak dari Basis Data</h3>
         <?php if (count($dataKontak) > 0): ?>
           <?php foreach ($dataKontak as $data): ?>
             <section>
-              <!-- Data kontak ditampilkan di sini. -->
               <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
               <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
               <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
@@ -641,7 +640,16 @@ $minatForm = ($recordDitemukan && !$hasOldInput)
               <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p>
               <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
               <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
-              <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
+
+              <div class="aksi-data">
+                <a class="btn-edit" href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a>
+                <form action="index.php#contact" method="post">
+                  <input type="hidden" name="aksi" value="hapus" />
+                  <input type="hidden" name="id" value="<?= bersihkan($data["id"]); ?>" />
+                  <button type="submit" class="btn-delete"
+                    onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?');">Delete</button>
+                </form>
+              </div>
             </section>
           <?php endforeach; ?>
         <?php else: ?>
